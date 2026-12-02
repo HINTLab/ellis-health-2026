@@ -102,8 +102,7 @@
   z-index: 5;
 }
 
-.organisers .person,
-.organisers .person .organiser {
+.organisers .person {
   height: 100%;
 }
 
@@ -138,8 +137,47 @@
   color: var(--accent-color);
 }
 
+/* Bio button under every card: the visible cue that the bio opens on hover or click */
 .bio-toggle {
-  display: none;
+  display: block;
+  margin: 8px auto 0;
+  padding: 4px 8px;
+  background: none;
+  border: 0;
+  color: var(--accent-color);
+  font-size: calc(14px * var(--font-scale));
+  cursor: pointer;
+}
+
+.bio-toggle i {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+.person.is-open .bio-toggle i {
+  transform: rotate(180deg);
+}
+
+.member,
+.organiser {
+  cursor: pointer;
+}
+
+/* fixed colour: the template paints all Speakers text white */
+.section-title .section-hint {
+  margin-top: -6px;
+  color: #74767c;
+  font-size: calc(15px * var(--font-scale));
+}
+
+/* organiser card fills the column; the Bio button sits under it */
+.organisers .person {
+  display: flex;
+  flex-direction: column;
+}
+
+.organisers .person .organiser {
+  flex: 1 1 auto;
 }
 
 @media (hover: hover) {
@@ -152,9 +190,20 @@
   }
 
   .person:hover .bio-card,
-  .person:focus-within .bio-card {
+  .person.is-open .bio-card,
+  .person:has(:focus-visible) .bio-card {
     opacity: 1;
     visibility: visible;
+  }
+
+  /* hovering another card hides a bio that was opened by click */
+  .row:has(.person:hover) .person.is-open:not(:hover) .bio-card {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .person:hover .bio-toggle i {
+    transform: rotate(180deg);
   }
 }
 
@@ -169,8 +218,10 @@
   }
 
   .speakers .row > div:hover,
+  .speakers .row > div:has(.is-open),
   .speakers .row > div:focus-within,
   .organisers .row > div:hover,
+  .organisers .row > div:has(.is-open),
   .organisers .row > div:focus-within {
     z-index: 50;
   }
@@ -239,25 +290,6 @@
 }
 
 @media (hover: none) {
-  .bio-toggle {
-    display: block;
-    margin: 8px auto 0;
-    padding: 4px 8px;
-    background: none;
-    border: 0;
-    color: var(--accent-color);
-    font-size: calc(14px * var(--font-scale));
-  }
-
-  .bio-toggle i {
-    display: inline-block;
-    transition: transform 0.3s;
-  }
-
-  .person.is-open .bio-toggle i {
-    transform: rotate(180deg);
-  }
-
   .bio-card {
     display: none;
     margin-top: 6px;
@@ -273,8 +305,7 @@
     display: none;
   }
 
-  .organisers .person,
-  .organisers .person .organiser {
+  .organisers .person {
     height: auto;
   }
 }
