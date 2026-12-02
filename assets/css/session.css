@@ -1,0 +1,308 @@
+/*--------------------------------------------------------------
+# Session page additions
+# Small extensions to the ELLIS UnConference (TheEvent) styles in
+# main.css. main.css is kept unchanged so the page stays in step
+# with the UnConference website.
+--------------------------------------------------------------*/
+
+/* Second hero line: the subtitle of the session title */
+.hero h2.hero-subtitle {
+  font-size: calc(30px * var(--font-scale));
+  font-weight: 500;
+  margin-top: 6px;
+}
+
+@media (max-width: 768px) {
+  .hero h2.hero-subtitle {
+    font-size: calc(21px * var(--font-scale));
+    line-height: 28px;
+  }
+}
+
+.hero p a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Theme section: the four questions */
+.theme .question-list {
+  padding-left: 1.1rem;
+}
+
+.theme .question-list li {
+  margin-bottom: 10px;
+}
+
+/* Schedule: the speaker photo sits left of the talk title */
+.schedule .schedule-item .speaker img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: none;
+  margin-left: 0;
+}
+
+.schedule .schedule-item h4 a {
+  color: var(--heading-color);
+}
+
+.schedule .schedule-item h4 a:hover {
+  color: var(--accent-color);
+}
+
+/* Speakers: the card photos are squares */
+.speakers .member img {
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: 50% 15%;
+  width: 100%;
+}
+
+/* Organisers: the UnConference organiser card, with a round photo */
+.organisers .organiser img {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  margin-bottom: 14px;
+}
+
+/* Organising institutions reuse the sponsor rows of the UnConference page */
+.organisers .sponsors-inline .sponsor-row {
+  margin-bottom: 24px;
+}
+
+/* The template slides the speaker band up on hover to reveal social icons.
+   The cards carry no icons, so the band stays put. */
+.speakers .member .member-info {
+  inset: auto 0 0 0;
+}
+
+/*--------------------------------------------------------------
+# Bios for speakers and organisers
+# Desktop: hover a card and its bio opens in a panel under the row,
+# with a pointer to the card. Narrower windows with a mouse: the bio
+# drops down under the card. Touch screens: a Bio button under the card.
+--------------------------------------------------------------*/
+#speakers,
+#organisers {
+  overflow: visible;
+}
+
+/* keep open bios above the section that follows */
+#speakers .container {
+  position: relative;
+  z-index: 6;
+}
+
+#organisers .container {
+  position: relative;
+  z-index: 5;
+}
+
+.organisers .person,
+.organisers .person .organiser {
+  height: 100%;
+}
+
+.bio-card {
+  --default-color: #2f3138;
+  color: var(--default-color);
+  background: #ffffff;
+  text-align: left;
+  font-size: calc(14px * var(--font-scale));
+  line-height: 1.55;
+  padding: 14px 18px 12px;
+  border-radius: 12px;
+  box-shadow: 0 18px 40px rgba(14, 27, 77, 0.2);
+}
+
+.bio-card .bio-name {
+  font-size: calc(16px * var(--font-scale));
+  font-weight: 600;
+  color: var(--heading-color);
+  margin: 0 0 8px;
+}
+
+.bio-card p {
+  margin: 0 0 10px;
+}
+
+.bio-card .bio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+  color: var(--accent-color);
+}
+
+.bio-toggle {
+  display: none;
+}
+
+@media (hover: hover) {
+  .bio-card {
+    position: absolute;
+    z-index: 30;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.18s ease, visibility 0.18s;
+  }
+
+  .person:hover .bio-card,
+  .person:focus-within .bio-card {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media (hover: hover) and (max-width: 991.98px) {
+  .person {
+    position: relative;
+  }
+
+  .speakers .row > div,
+  .organisers .row > div {
+    position: relative;
+  }
+
+  .speakers .row > div:hover,
+  .speakers .row > div:focus-within,
+  .organisers .row > div:hover,
+  .organisers .row > div:focus-within {
+    z-index: 50;
+  }
+
+  .bio-card {
+    top: 100%;
+    left: 0;
+    right: 0;
+    border-radius: 0 0 12px 12px;
+  }
+}
+
+@media (hover: hover) and (min-width: 992px) {
+  .speakers .row,
+  .organisers .row {
+    position: relative;
+  }
+
+  .bio-card {
+    top: 100%;
+    left: calc(var(--bs-gutter-x, 1.5rem) / 2);
+    right: calc(var(--bs-gutter-x, 1.5rem) / 2);
+    margin-top: 14px;
+    border-top: 3px solid var(--accent-color);
+  }
+
+  /* invisible bridge over the gap, so the mouse can move into the panel */
+  .bio-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -17px;
+    height: 17px;
+  }
+
+  /* pointer to the card the bio belongs to */
+  .bio-card::after {
+    content: "";
+    position: absolute;
+    top: -12px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-bottom: 10px solid var(--accent-color);
+  }
+
+  .speakers .row > div:nth-child(4n+1) .bio-card::after,
+  .organisers .row > div:nth-child(4n+1) .bio-card::after {
+    left: calc(12.5% - var(--bs-gutter-x, 1.5rem) * 0.375 - 10px);
+  }
+
+  .speakers .row > div:nth-child(4n+2) .bio-card::after,
+  .organisers .row > div:nth-child(4n+2) .bio-card::after {
+    left: calc(37.5% - var(--bs-gutter-x, 1.5rem) * 0.125 - 10px);
+  }
+
+  .speakers .row > div:nth-child(4n+3) .bio-card::after,
+  .organisers .row > div:nth-child(4n+3) .bio-card::after {
+    left: calc(62.5% + var(--bs-gutter-x, 1.5rem) * 0.125 - 10px);
+  }
+
+  .speakers .row > div:nth-child(4n) .bio-card::after,
+  .organisers .row > div:nth-child(4n) .bio-card::after {
+    left: calc(87.5% + var(--bs-gutter-x, 1.5rem) * 0.375 - 10px);
+  }
+}
+
+@media (hover: none) {
+  .bio-toggle {
+    display: block;
+    margin: 8px auto 0;
+    padding: 4px 8px;
+    background: none;
+    border: 0;
+    color: var(--accent-color);
+    font-size: calc(14px * var(--font-scale));
+  }
+
+  .bio-toggle i {
+    display: inline-block;
+    transition: transform 0.3s;
+  }
+
+  .person.is-open .bio-toggle i {
+    transform: rotate(180deg);
+  }
+
+  .bio-card {
+    display: none;
+    margin-top: 6px;
+    box-shadow: none;
+    border: 1px solid #e3e4e8;
+  }
+
+  .person.is-open .bio-card {
+    display: block;
+  }
+
+  .bio-card .bio-name {
+    display: none;
+  }
+
+  .organisers .person,
+  .organisers .person .organiser {
+    height: auto;
+  }
+}
+
+/* Keep name, affiliations, title and abstract in one column next to the photo */
+.schedule .schedule-item .talk {
+  overflow: hidden;
+}
+
+/* Anchored talks and speaker cards stop below the fixed header */
+.schedule .schedule-item,
+.speakers [id^="speaker-"] {
+  scroll-margin-top: 100px;
+}
+
+/* The ELLIS Institute Finland mark carries a large map; give it a little more height */
+.organisers .sponsors-inline .sponsor-logo img.logo-ellis-fi {
+  height: min(104px, 13vw);
+}
+
+/* Schedule: name, affiliations, then the talk title */
+.schedule .schedule-item .talk-title {
+  font-style: normal;
+  font-weight: 500;
+  color: var(--heading-color);
+  margin-top: 4px;
+}
+
+.schedule .schedule-item .talk-title.tbd {
+  color: color-mix(in srgb, var(--default-color), transparent 45%);
+}
