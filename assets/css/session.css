@@ -137,7 +137,7 @@
   color: var(--accent-color);
 }
 
-/* Bio button under every card: the visible cue that the bio opens on hover or click */
+/* Bio button inside every card: the visible cue that the bio opens on hover or click */
 .bio-toggle {
   display: block;
   margin: 8px auto 0;
@@ -170,7 +170,8 @@
   font-size: calc(15px * var(--font-scale));
 }
 
-/* organiser card fills the column; the Bio button sits under it */
+/* organiser card fills the column; its Bio button sits at the bottom of the card,
+   so the buttons line up across cards */
 .organisers .person {
   display: flex;
   flex-direction: column;
@@ -178,6 +179,31 @@
 
 .organisers .person .organiser {
   flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.organisers .organiser .bio-toggle {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* speaker card: a small pill in the dark name band */
+.speakers .member .bio-toggle {
+  margin-top: 8px;
+  padding: 1px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  color: #ffffff;
+  font-size: calc(13px * var(--font-scale));
+  line-height: 1.6;
+  transition: background-color 0.2s;
+}
+
+.speakers .member .bio-toggle:hover,
+.speakers .person.is-open .member .bio-toggle {
+  background: rgba(255, 255, 255, 0.18);
 }
 
 @media (hover: hover) {
