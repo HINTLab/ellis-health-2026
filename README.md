@@ -13,7 +13,7 @@ Live site: <https://hintlab.github.io/ellis-health-2026/>
 
 ## Content
 
-- Talk titles and abstracts are the speakers' own text. A talk marked TBD is waiting for the speaker's title and abstract.
+- Talk titles and abstracts are the speakers' own text.
 - Bios are the speakers' and organisers' own or are based on their public profiles.
 - Photos and logos come from the people's and institutions' public pages.
 
